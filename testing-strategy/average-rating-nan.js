@@ -1,4 +1,4 @@
-// Backs 2026-11-18-chien-luoc-testing-pyramid-trophy-test-gi-truoc — mục 5.1, the
+// Backs 2026-12-05-chien-luoc-testing-pyramid-trophy-test-gi-truoc — mục 5.1, the
 // runnable copy of averageRating (rating.js without `export`): the input no test
 // touches, an empty review list, renders "NaN sao". Plain Node.
 //

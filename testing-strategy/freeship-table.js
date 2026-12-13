@@ -1,4 +1,4 @@
-// Backs 2026-11-18-chien-luoc-testing-pyramid-trophy-test-gi-truoc — mục 3.2, the
+// Backs 2026-12-05-chien-luoc-testing-pyramid-trophy-test-gi-truoc — mục 3.2, the
 // freeship truth table (three booleans, eight combinations). Plain Node.
 //
 //   node testing-strategy/freeship-table.js

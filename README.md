@@ -93,7 +93,7 @@ apps/examples/
     rest.js                 ← mục 2-3 (node: express loopback + fetch — 404 không throw, phải check res.ok; fetchJson<T> ném "HTTP … khi gọi …")
     sse.js                  ← mục 5.1 (node: text/event-stream + client đọc ReadableStream — framing + auto-reconnect với Last-Event-ID)
     websocket.md            ← mục 6 (documentation: WS cần browser hoặc package `ws`, không chạy headless — không bịa output)
-  testing-strategy/         ← 2026-11-18-chien-luoc-testing-pyramid-trophy-test-gi-truoc (plain Node: 3 Run-button snippet)
+  testing-strategy/         ← 2026-12-05-chien-luoc-testing-pyramid-trophy-test-gi-truoc (plain Node: 3 Run-button snippet)
     freeship-table.js       ← mục 3.2 (ba boolean → tám dòng freeship=true/false)
     average-rating-nan.js   ← mục 5.1 (averageRating([]) → "NaN sao" dù coverage 100%)
     mock-contract-drift.js  ← mục 6.1 (mock theo contract cũ vẫn xanh, production in [object Object])

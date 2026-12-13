@@ -1,4 +1,4 @@
-// Backs 2026-11-18-chien-luoc-testing-pyramid-trophy-test-gi-truoc — mục 6.1, a mock
+// Backs 2026-12-05-chien-luoc-testing-pyramid-trophy-test-gi-truoc — mục 6.1, a mock
 // frozen on the OLD contract of formatPrice keeps the "test" green while production
 // renders [object Object]. Plain Node.
 //
