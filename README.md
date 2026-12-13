@@ -4,7 +4,7 @@
 > Source of truth lives in the blog monorepo (`apps/examples/`); do not send PRs here.
 > Paths in articles map to this repo root — e.g. `apps/examples/mini-hooks/mini-hooks.js` → [`mini-hooks/mini-hooks.js`](mini-hooks/mini-hooks.js).
 
-Runnable versions of the code that appears in the blog posts. A snippet lives here when it needs a real server, a real dependency, or a real HTTP response — i.e. when it cannot be verified by pasting it into the theme's Run button.
+Runnable versions of the code that appears in the blog posts. A snippet lives here when it needs a real server, a real dependency, or a real HTTP response — i.e. when it cannot be verified by pasting it into the theme's Run button. When the example *is* a flow that needs its own Actions runs, PR checks, registry or deploys, it gets a standalone public repo under github.com/jsiovn instead, vendored as a git submodule at `repos/jsiovn-<name>` (see "Verify Code By Running It" in `apps/blog/CLAUDE.md`).
 
 The point is that no output in a post is invented: run the example, copy the actual output into the article.
 
@@ -57,6 +57,46 @@ apps/examples/
     usetransition.test.tsx  ← mục 2.2 (Vitest + jsdom + RTL: input urgent, results là transition, isPending bật→tắt)
   react-19-features/        ← 2026-05-16-react-19-features-actions-use-hook
     useactionstate.test.tsx ← mục 2 (Vitest + jsdom + RTL: return của action → state; submit chạy action async)
+  react-fiber/              ← 2026-06-05-react-fiber-thuat-toan-diffing-reconciliation
+    element-object.mjs      ← mục 1.1 block A (node: element = plain object; in type/key/props)
+    diff-decisions.js       ← mục 2 block B (node: diff simulator — type khác remount, type giống update tại chỗ)
+    fiber-traversal.js      ← mục 5.2 block G (node: child/sibling/return duyệt lặp, dừng + resume từ con trỏ đã lưu)
+    work-loop.js            ← mục 6 block H (node: work loop hợp tác, budget đếm bằng unit, yield tất định)
+    type-change-remount.test.tsx ← mục 2.1 block C (RTL: đổi type thẻ bọc remount Counter; cùng type giữ state)
+    index-key.test.tsx      ← mục 3 block D (RTL: prepend — key=index dính state theo vị trí; key=id theo item)
+    position-identity.test.tsx ← mục 4.1 block E (RTL: ternary cùng type+vị trí giữ state; `&&` hole giữ slot sibling)
+    key-remount.test.tsx    ← mục 4.2 block F (RTL: đổi key remount, uncontrolled input reset về defaultValue)
+    nested-component.test.tsx ← mục 7 block I (RTL: component định nghĩa trong parent remount mỗi render; hoisted → 1 mount)
+  weakmap-weakset/          ← 2026-06-07-weakmap-weakset-memory-leak-javascript
+    map-cache-leak.js references.js basics.js primitive-key-throws.js  các Run-button snippet tất định (mục 1-3)
+    no-size-no-iterate.js symbol-keys.js weakset-tracking.js brand-check.js  (mục 3-4)
+    memoize-by-object.js dom-metadata.js private-data-weakmap.js   mục 5 (dom-metadata: shim `document` bằng jsdom)
+    map-holds-key.js weakmap-releases-key.js   ← mục 1 & 3 (cần `node --expose-gc`: heap drop + WeakRef probe)
+    weakref-deref.js finalization-registry.js  ← mục 7 (cần `node --expose-gc`: deref→undefined, cleanup callback)
+  es6-features/             ← 2026-06-10-refactor-es5-sang-es6-destructuring-spread-map-set (plain Node: 15 snippet tất định, refactor ES5→ES6+)
+    legacy-vs-modern.js let-vs-var.js tdz.js  ← mục 1-2 (formatOrderSummary cũ≡mới; var leak/redeclare, let ReferenceError, const reassign TypeError; TDZ)
+    template-literals.js tagged-template.js destructuring.js destructuring-gotcha.js  ← mục 3-4 (interpolation, safeHtml escape, bóc shape, destructure undefined TypeError + ?? {} fix)
+    spread-rest.js shallow-copy.js object-shorthand.js  ← mục 5-6 (rest vs arguments, spread concat/apply/merge, shallow-copy leak, shorthand/computed)
+    optional-chaining.js nullish-vs-or.js logical-assignment.js  ← mục 7 (?. ?.[] ?.(); ?? giữ 0 nơi || nuốt; ??= vs ||= vs &&=)
+    map-vs-object.js set-dedup.js  ← mục 8 (object-key collision vs Map + .size + insertion order; Set dedup + .has)
+  promise-combinators/      ← 2026-07-17-promise-all-race-any-allsettled-combinator (plain Node: 18 snippet, timing/order)
+    all-order.js all-failfast.js allsettled-*.js race*.js any*.js parallel-vs-sequential.js plimit.js with-resolvers*.js ...
+  typescript-classes/       ← 2026-07-17-class-typescript-private-abstract-implements
+    private-*.js            ← mục 1-2 (node: private bị xoá khi compile; #field ẩn khỏi keys/JSON; #field access ngoài class = SyntaxError)
+    *.node.js               ← mục 3 & 6.2 (node: console.log(object) in single-quote — bản tái hiện chuẩn của output trong bài)
+    *.ts                    ← mục 3-7 (bun: parameter properties, abstract, implements, static/getter-setter, generic, composition)
+  utility-types/            ← 2026-07-17-tu-viet-lai-pick-omit-partial-utility-types
+    equality.ts tsconfig.json ← §4.1 (bunx tsc: mỗi reimpl ≡ built-in qua Eq<A,B>; 0 error = byte-identical, kể cả ReturnType/InstanceType → any)
+  tsconfig-strict/          ← 2026-07-17-tsconfig-json-strict-flags-cau-hinh-typescript
+    <flag>.ts tsconfig.on/off.json ← mục 1-2 (bunx tsc: mỗi strict flag báo đúng lỗi bài nêu — @ts-expect-error thoả khi ON, thừa khi OFF)
+  protocols/                ← 2026-07-17-rest-websocket-sse-chon-protocol-typescript
+    rest.js                 ← mục 2-3 (node: express loopback + fetch — 404 không throw, phải check res.ok; fetchJson<T> ném "HTTP … khi gọi …")
+    sse.js                  ← mục 5.1 (node: text/event-stream + client đọc ReadableStream — framing + auto-reconnect với Last-Event-ID)
+    websocket.md            ← mục 6 (documentation: WS cần browser hoặc package `ws`, không chạy headless — không bịa output)
+  testing-strategy/         ← 2026-11-18-chien-luoc-testing-pyramid-trophy-test-gi-truoc (plain Node: 3 Run-button snippet)
+    freeship-table.js       ← mục 3.2 (ba boolean → tám dòng freeship=true/false)
+    average-rating-nan.js   ← mục 5.1 (averageRating([]) → "NaN sao" dù coverage 100%)
+    mock-contract-drift.js  ← mục 6.1 (mock theo contract cũ vẫn xanh, production in [object Object])
 ```
 
 Each file starts with a comment naming the post and section it backs, the command to run it, and the output it should produce.
@@ -83,10 +123,10 @@ Most examples are plain Node — there is no build step, and no Turborepo task, 
 
 ## Testing examples (Vitest)
 
-The three Testing-pillar posts (`vitest-mocking/`, `flaky-tests/`, `renderhook/`) are themselves Vitest tests, so they run under Vitest rather than as standalone scripts. Three of the React-content posts (`react-batching/`, `react-concurrency/`, `react-19-features/`) add render tests that back a headline behavioural claim each — automatic batching, `useTransition`, and `useActionState`. `vitest.config.ts` defines one project per post; every React project uses `jsdom` + the React plugin.
+The three Testing-pillar posts (`vitest-mocking/`, `flaky-tests/`, `renderhook/`) are themselves Vitest tests, so they run under Vitest rather than as standalone scripts. Four of the React-content posts (`react-batching/`, `react-concurrency/`, `react-19-features/`, `react-fiber/`) add render tests that back headline behavioural claims — automatic batching, `useTransition`, `useActionState`, and the reconciliation/state-preservation rules (type change remount, index vs stable keys, position identity, key reset, nested-component remount). `vitest.config.ts` defines one project per post; every React project uses `jsdom` + the React plugin.
 
 ```sh
-bun run test            # all "should pass" examples — 33 tests, all green
+bun run test            # all "should pass" examples — 41 tests, all green
 bun run test:failing    # the demos that fail on purpose (vitest.failing.config.ts)
 ```
 
@@ -102,3 +142,31 @@ bun run react-batching:debounce       # → "Gọi API với: react"
 bun run react-batching:promise-all    # → tuần tự ~300ms, song song ~100ms
 bun run react-batching:dataloader     # → "Gửi 1 request cho ids: [ 1, 2, 3 ]"
 ```
+
+## Type-checking examples (tsc)
+
+Two of the 2026-07-17 TypeScript posts assert **type-level** facts, so their examples are verified with a real `tsc` (`typescript@7`, a devDependency here) rather than by running:
+
+```sh
+bunx tsc --noEmit -p utility-types/tsconfig.json      # 0 errors ⇒ every reimpl ≡ its built-in
+bunx tsc --noEmit -p tsconfig-strict/tsconfig.on.json # 0 errors ⇒ every @ts-expect-error fired (flags catch the bug)
+bunx tsc --noEmit -p tsconfig-strict/tsconfig.off.json # exits 1 ⇒ directives now "unused" (bug slips through without the flag)
+```
+
+`tsconfig.off.json` is **expected to exit non-zero**: with the strict flags off, each `@ts-expect-error` becomes an unused directive (`TS2578`) — proof the flag was the only thing catching the bug.
+
+## The 2026-07-17 TypeScript / Promise posts
+
+The remaining snippets from these posts run directly (`.js` → `node`, `.ts` → `bun`, which executes TypeScript):
+
+```sh
+node promise-combinators/parallel-vs-sequential.js   # → tuần tự ~300ms, song song ~100ms
+node promise-combinators/all-order.js                # → [ 'user', 'posts', 'comments' ] (giữ thứ tự input)
+node typescript-classes/parameter-properties.node.js # → { id: 'u1', name: 'An' } (console.log object dùng single-quote)
+node typescript-classes/private-field.js             # → 1000 / [] / {} (#field ẩn khỏi keys và JSON)
+bun  typescript-classes/abstract-class.ts            # → "Thanh toán 50000đ qua Momo — tổng 50000đ"
+node protocols/rest.js                               # express loopback: 404 không throw, fetchJson<T> ném "HTTP 404 khi gọi …"
+node protocols/sse.js                                # text/event-stream: nhận event theo id + tự reconnect với Last-Event-ID
+```
+
+`node typescript-classes/private-field-syntaxerror.js` is **expected to exit non-zero** — it reproduces the `SyntaxError` you get when reading a `#field` from outside its class. The WebGL post (`2026-07-17-webgl-threejs-glsl-…`) and the tsc-performance post are not reproduced here: WebGL needs a GPU/browser context, and the perf numbers are machine-dependent (the post frames them as illustrative).

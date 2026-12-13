@@ -29,7 +29,30 @@
     "flaky-tests:debounce": "node flaky-tests/debounce.js",
     "react-batching:debounce": "node react-batching/debounce.js",
     "react-batching:promise-all": "node react-batching/promise-all.js",
-    "react-batching:dataloader": "node react-batching/dataloader.js"
+    "react-batching:dataloader": "node react-batching/dataloader.js",
+    "promise:parallel": "node promise-combinators/parallel-vs-sequential.js",
+    "promise:all-order": "node promise-combinators/all-order.js",
+    "classes:private-field": "node typescript-classes/private-field.js",
+    "classes:param-props": "node typescript-classes/parameter-properties.node.js",
+    "protocols:rest": "node protocols/rest.js",
+    "protocols:sse": "node protocols/sse.js",
+    "react-fiber:element": "node react-fiber/element-object.mjs",
+    "react-fiber:diff": "node react-fiber/diff-decisions.js",
+    "react-fiber:traversal": "node react-fiber/fiber-traversal.js",
+    "react-fiber:workloop": "node react-fiber/work-loop.js",
+    "weakmap:basics": "node weakmap-weakset/basics.js",
+    "weakmap:map-holds-key": "node --expose-gc weakmap-weakset/map-holds-key.js",
+    "weakmap:releases-key": "node --expose-gc weakmap-weakset/weakmap-releases-key.js",
+    "weakmap:weakref": "node --expose-gc weakmap-weakset/weakref-deref.js",
+    "weakmap:finalization": "node --expose-gc weakmap-weakset/finalization-registry.js",
+    "es6:tdz": "node es6-features/tdz.js",
+    "es6:nullish-vs-or": "node es6-features/nullish-vs-or.js",
+    "es6:map-vs-object": "node es6-features/map-vs-object.js",
+    "testing-strategy:freeship-table": "node testing-strategy/freeship-table.js",
+    "testing-strategy:average-rating-nan": "node testing-strategy/average-rating-nan.js",
+    "testing-strategy:mock-contract-drift": "node testing-strategy/mock-contract-drift.js",
+    "utility-types:check": "tsc --noEmit -p utility-types/tsconfig.json",
+    "tsconfig-strict:check": "tsc --noEmit -p tsconfig-strict/tsconfig.on.json"
   },
   "dependencies": {
     "@prisma/adapter-mariadb": "^7.8.0",
@@ -52,6 +75,7 @@
     "prisma": "^7.8.0",
     "react": "^19.2.7",
     "react-dom": "^19.2.7",
+    "typescript": "^7.0.2",
     "vitest": "^4.1.10"
   }
 }

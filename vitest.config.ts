@@ -70,6 +70,16 @@ export default defineConfig({
           exclude: ['**/failing/**', '**/node_modules/**'],
         },
       },
+      {
+        plugins: [react()],
+        test: {
+          name: 'react-fiber',
+          root: './react-fiber',
+          environment: 'jsdom',
+          include: ['**/*.test.{ts,tsx}'],
+          exclude: ['**/failing/**', '**/node_modules/**'],
+        },
+      },
     ],
   },
 })

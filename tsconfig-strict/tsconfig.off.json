@@ -1,0 +1,22 @@
+{
+  "compilerOptions": {
+    "strict": false,
+    "strictNullChecks": false,
+    "noImplicitAny": false,
+    "strictFunctionTypes": false,
+    "useUnknownInCatchVariables": false,
+    "noUncheckedIndexedAccess": false,
+    "noEmit": true,
+    "target": "esnext",
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "skipLibCheck": true
+  },
+  "include": [
+    "strictNullChecks.ts",
+    "noImplicitAny.ts",
+    "strictFunctionTypes.ts",
+    "useUnknownInCatchVariables.ts",
+    "noUncheckedIndexedAccess.ts"
+  ]
+}
